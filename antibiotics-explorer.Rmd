@@ -1,0 +1,33 @@
+---
+title: "antibiotic-explorer"
+output: html_document
+date: "2026-12-19"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+```{r}
+#Install Packages
+install.packages(c("shiny", "bslib", "tidyverse", "plotly", "DT"))
+```
+```{r}
+#upload data and review structure
+library(tidyverse)
+
+ast <- read_csv("~/Desktop/R/Virtual Microbiology Lab/antibiotics-explorer/data/ecoli_ast.csv")
+
+glimpse(ast)
+```
+```{r}
+#shorten column names
+names(ast) <- str_remove(names(ast), "^phenotype-")
+
+names(ast)
+
+ast |> count(antibiotic_name, sort = TRUE)
+
+ast |> count(resistance_phenotype, sort = TRUE)
+```
+
+
